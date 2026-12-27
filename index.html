@@ -20,18 +20,37 @@
   <!-- Phase 1 Introduction & Objective HUD -->
   <aside id="hud-panel" class="hud-panel">
     <div class="hud-header">
-      <span class="phase-badge">PHASE 1</span>
-      <h1>Hydroelectric Turbine Pit</h1>
-      <p class="subtitle">Harmonic Monochord &amp; Ratio Calibration</p>
+      <span class="phase-badge">PHASE 2</span>
+      <h1>Monochord Instrument</h1>
+      <p class="subtitle">Interactive Flywheel-Coil Assembly</p>
     </div>
 
     <div class="objective-box">
-      <h2>Objective</h2>
+      <h2>Instrument Guide</h2>
       <p>
-        Divide the vibrating monochord strings into <strong>exact mathematical ratios</strong>
-        using the movable bridges. Each bridge position partitions the string into two
-        resonating segments powered by the turbine flywheel-coil assemblies.
+        Click any component on the 3D monochord assembly—or select it below—to
+        highlight it and see how the <strong>flywheel</strong> drives and regulates
+        <strong>string movement</strong>.
       </p>
+    </div>
+
+    <div class="inspector-box" id="inspector-box">
+      <div class="inspector-header">
+        <span class="inspector-tag" id="inspector-tag">SELECTED COMPONENT</span>
+        <h3 id="inspector-title">Flywheel-Coil Assembly</h3>
+      </div>
+      <p id="inspector-desc">
+        Click the <strong>Flywheel</strong>, <strong>Pickup Coil</strong>,
+        <strong>Vibrating String</strong>, <strong>Movable Bridge</strong>, or
+        <strong>Anchor Post</strong> in the 3D scene to inspect its role.
+      </p>
+      <div class="component-pills" id="component-pills">
+        <button class="comp-pill" data-part="flywheel">Flywheel</button>
+        <button class="comp-pill" data-part="coil">Pickup Coil</button>
+        <button class="comp-pill" data-part="string">Vibrating String</button>
+        <button class="comp-pill" data-part="bridge">Movable Bridge</button>
+        <button class="comp-pill" data-part="anchor">Anchor Post</button>
+      </div>
     </div>
 
     <div class="controls-section">

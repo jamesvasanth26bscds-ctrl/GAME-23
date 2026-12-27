@@ -96,6 +96,67 @@ html, body {
   color: var(--text-main);
 }
 
+.inspector-box {
+  background: rgba(245, 166, 35, 0.08);
+  border: 1px solid rgba(245, 166, 35, 0.32);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.inspector-header {
+  margin-bottom: 6px;
+}
+
+.inspector-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-amber);
+}
+
+.inspector-box h3 {
+  font-size: 14px;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.inspector-box p {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.component-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.comp-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.comp-pill:hover {
+  border-color: var(--accent-amber);
+  background: rgba(245, 166, 35, 0.18);
+}
+
+.comp-pill.active {
+  background: var(--accent-amber);
+  color: #111;
+  border-color: var(--accent-amber);
+  font-weight: 600;
+}
+
 .controls-section h3 {
   font-size: 12px;
   text-transform: uppercase;

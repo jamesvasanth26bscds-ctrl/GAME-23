@@ -320,14 +320,17 @@ stringConfigs.forEach((cfg, idx) => {
   group.add(railBed);
 
   // Left & Right anchor posts
+  const anchorMeshes = [];
   [-STRING_LENGTH / 2, STRING_LENGTH / 2].forEach((xEnd) => {
     const post = new THREE.Mesh(
       new THREE.CylinderGeometry(0.18, 0.24, 1.1, 14),
-      brassMat
+      brassMat.clone()
     );
     post.position.set(xEnd, 4.0, cfg.z);
     post.castShadow = true;
+    post.userData = { partType: 'anchor', stringIndex: idx };
     group.add(post);
+    anchorMeshes.push(post);
   });
 
   // Flywheel-Coil Assembly on the left end
@@ -335,42 +338,47 @@ stringConfigs.forEach((cfg, idx) => {
   flywheelGroup.position.set(-STRING_LENGTH / 2 - 0.85, 4.35, cfg.z);
   const wheel = new THREE.Mesh(
     new THREE.CylinderGeometry(0.65, 0.65, 0.18, 28),
-    brassMat
+    brassMat.clone()
   );
   wheel.rotation.x = Math.PI / 2;
+  wheel.userData = { partType: 'flywheel', stringIndex: idx };
   flywheelGroup.add(wheel);
 
   const rim = new THREE.Mesh(
     new THREE.TorusGeometry(0.65, 0.07, 10, 28),
-    brushedSteelMat
+    brushedSteelMat.clone()
   );
+  rim.userData = { partType: 'flywheel', stringIndex: idx };
   flywheelGroup.add(rim);
   group.add(flywheelGroup);
 
   // Electromagnetic pickup coil
   const coil = new THREE.Mesh(
     new THREE.CylinderGeometry(0.28, 0.28, 0.55, 18),
-    copperMat
+    copperMat.clone()
   );
   coil.position.set(-STRING_LENGTH / 2 + 1.1, 3.9, cfg.z);
+  coil.userData = { partType: 'coil', stringIndex: idx };
   group.add(coil);
 
   // Movable Bridge
   const bridgeGroup = new THREE.Group();
   const bridgeBlock = new THREE.Mesh(
     new THREE.BoxGeometry(0.32, 0.9, 0.85),
-    brassMat
+    brassMat.clone()
   );
   bridgeBlock.position.y = 4.0;
   bridgeBlock.castShadow = true;
+  bridgeBlock.userData = { partType: 'bridge', stringIndex: idx };
   bridgeGroup.add(bridgeBlock);
 
   const bridgeCrest = new THREE.Mesh(
     new THREE.CylinderGeometry(0.06, 0.06, 0.88, 10),
-    brushedSteelMat
+    brushedSteelMat.clone()
   );
   bridgeCrest.rotation.x = Math.PI / 2;
   bridgeCrest.position.y = STRING_Y;
+  bridgeCrest.userData = { partType: 'bridge', stringIndex: idx };
   bridgeGroup.add(bridgeCrest);
 
   bridgeGroup.position.z = cfg.z;
@@ -386,6 +394,7 @@ stringConfigs.forEach((cfg, idx) => {
     linewidth: 2,
   });
   const stringLine = new THREE.Line(lineGeo, lineMat);
+  stringLine.userData = { partType: 'string', stringIndex: idx };
   group.add(stringLine);
 
   monochords.push({
@@ -395,6 +404,13 @@ stringConfigs.forEach((cfg, idx) => {
     stringLine,
     lineGeo,
     amplitude: 0.14,
+    parts: {
+      flywheel: [wheel, rim],
+      coil: [coil],
+      bridge: [bridgeBlock, bridgeCrest],
+      anchor: anchorMeshes,
+      string: [stringLine],
+    },
   });
 });
 
@@ -478,6 +494,119 @@ document.querySelectorAll('.str-btn').forEach((btn) => {
     btn.classList.add('active');
     activeIndex = Number(btn.dataset.index);
     updateUI();
+
+// --- Phase 2: Component Raycasting & Inspector ---
+const inspectorTitle = document.getElementById('inspector-title');
+const inspectorDesc = document.getElementById('inspector-desc');
+
+const partInfo = {
+  flywheel: {
+    title: 'Turbine-Driven Flywheel',
+    desc: 'Stores rotational inertia from the hydroelectric turbines. Its steady angular momentum regulates string tension and drives the electromagnetic excitation cycle that keeps the string in motion.',
+  },
+  coil: {
+    title: 'Electromagnetic Pickup Coil',
+    desc: 'Coupled to the flywheel rotation, the copper coil induces an alternating magnetic field beneath the steel string, converting mechanical energy into sustained standing-wave vibration.',
+  },
+  string: {
+    title: 'Vibrating Monochord String',
+    desc: 'Tensioned between the anchor posts and driven by the flywheel-coil assembly. Its oscillation splits at the movable bridge into two distinct harmonic frequencies.',
+  },
+  bridge: {
+    title: 'Movable Fret Bridge',
+    desc: 'Slides along the graduated rail to divide the string into exact mathematical ratios (e.g., 1:2, 2:3, 3:4), changing the vibrating lengths and pitch of both segments.',
+  },
+  anchor: {
+    title: 'Tensioning Anchor Post',
+    desc: 'Locks the string ends at fixed nodes and transfers the flywheel’s mechanical tensioning force into the resonant steel wire.',
+  },
+};
+
+let selectedPart = null;
+
+function highlightComponent(partType, stringIdx = activeIndex) {
+  selectedPart = partType;
+
+  // Reset all emissive highlights
+  monochords.forEach((m) => {
+    Object.values(m.parts).forEach((meshList) => {
+      meshList.forEach((mesh) => {
+        if (mesh.material && mesh.material.emissive) {
+          mesh.material.emissive.setHex(0x000000);
+          mesh.material.emissiveIntensity = 0;
+        }
+      });
+    });
+  });
+
+  // Apply highlight to selected part on the target string
+  const target = monochords[stringIdx];
+  if (target && target.parts[partType]) {
+    target.parts[partType].forEach((mesh) => {
+      if (mesh.material && mesh.material.emissive) {
+        mesh.material.emissive.setHex(0xf5a623);
+        mesh.material.emissiveIntensity = 0.75;
+      }
+    });
+  }
+
+  // Update inspector UI
+  const info = partInfo[partType];
+  if (info) {
+    inspectorTitle.textContent = info.title;
+    inspectorDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll('.comp-pill').forEach((pill) => {
+    pill.classList.toggle('active', pill.dataset.part === partType);
+  });
+}
+
+document.querySelectorAll('.comp-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    highlightComponent(pill.dataset.part, activeIndex);
+  });
+});
+
+const raycaster = new THREE.Raycaster();
+raycaster.params.Line.threshold = 0.25;
+const pointer = new THREE.Vector2();
+
+function getInteractiveMeshes() {
+  const list = [];
+  monochords.forEach((m) => {
+    Object.values(m.parts).forEach((arr) => list.push(...arr));
+  });
+  return list;
+}
+
+renderer.domElement.addEventListener('pointermove', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+});
+
+renderer.domElement.addEventListener('click', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  if (hits.length > 0) {
+    const { partType, stringIndex } = hits[0].object.userData;
+    if (typeof stringIndex === 'number' && stringIndex !== activeIndex) {
+      activeIndex = stringIndex;
+      document.querySelectorAll('.str-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+      });
+      updateUI();
+    }
+    if (partType) {
+      highlightComponent(partType, activeIndex);
+    }
+  }
+});
   });
 });
 
@@ -488,6 +617,119 @@ bridgeSlider.addEventListener('input', (e) => {
   m.bridgeGroup.position.x = -STRING_LENGTH / 2 + r * STRING_LENGTH;
   document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
   updateUI();
+
+// --- Phase 2: Component Raycasting & Inspector ---
+const inspectorTitle = document.getElementById('inspector-title');
+const inspectorDesc = document.getElementById('inspector-desc');
+
+const partInfo = {
+  flywheel: {
+    title: 'Turbine-Driven Flywheel',
+    desc: 'Stores rotational inertia from the hydroelectric turbines. Its steady angular momentum regulates string tension and drives the electromagnetic excitation cycle that keeps the string in motion.',
+  },
+  coil: {
+    title: 'Electromagnetic Pickup Coil',
+    desc: 'Coupled to the flywheel rotation, the copper coil induces an alternating magnetic field beneath the steel string, converting mechanical energy into sustained standing-wave vibration.',
+  },
+  string: {
+    title: 'Vibrating Monochord String',
+    desc: 'Tensioned between the anchor posts and driven by the flywheel-coil assembly. Its oscillation splits at the movable bridge into two distinct harmonic frequencies.',
+  },
+  bridge: {
+    title: 'Movable Fret Bridge',
+    desc: 'Slides along the graduated rail to divide the string into exact mathematical ratios (e.g., 1:2, 2:3, 3:4), changing the vibrating lengths and pitch of both segments.',
+  },
+  anchor: {
+    title: 'Tensioning Anchor Post',
+    desc: 'Locks the string ends at fixed nodes and transfers the flywheel’s mechanical tensioning force into the resonant steel wire.',
+  },
+};
+
+let selectedPart = null;
+
+function highlightComponent(partType, stringIdx = activeIndex) {
+  selectedPart = partType;
+
+  // Reset all emissive highlights
+  monochords.forEach((m) => {
+    Object.values(m.parts).forEach((meshList) => {
+      meshList.forEach((mesh) => {
+        if (mesh.material && mesh.material.emissive) {
+          mesh.material.emissive.setHex(0x000000);
+          mesh.material.emissiveIntensity = 0;
+        }
+      });
+    });
+  });
+
+  // Apply highlight to selected part on the target string
+  const target = monochords[stringIdx];
+  if (target && target.parts[partType]) {
+    target.parts[partType].forEach((mesh) => {
+      if (mesh.material && mesh.material.emissive) {
+        mesh.material.emissive.setHex(0xf5a623);
+        mesh.material.emissiveIntensity = 0.75;
+      }
+    });
+  }
+
+  // Update inspector UI
+  const info = partInfo[partType];
+  if (info) {
+    inspectorTitle.textContent = info.title;
+    inspectorDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll('.comp-pill').forEach((pill) => {
+    pill.classList.toggle('active', pill.dataset.part === partType);
+  });
+}
+
+document.querySelectorAll('.comp-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    highlightComponent(pill.dataset.part, activeIndex);
+  });
+});
+
+const raycaster = new THREE.Raycaster();
+raycaster.params.Line.threshold = 0.25;
+const pointer = new THREE.Vector2();
+
+function getInteractiveMeshes() {
+  const list = [];
+  monochords.forEach((m) => {
+    Object.values(m.parts).forEach((arr) => list.push(...arr));
+  });
+  return list;
+}
+
+renderer.domElement.addEventListener('pointermove', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+});
+
+renderer.domElement.addEventListener('click', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  if (hits.length > 0) {
+    const { partType, stringIndex } = hits[0].object.userData;
+    if (typeof stringIndex === 'number' && stringIndex !== activeIndex) {
+      activeIndex = stringIndex;
+      document.querySelectorAll('.str-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+      });
+      updateUI();
+    }
+    if (partType) {
+      highlightComponent(partType, activeIndex);
+    }
+  }
+});
 });
 
 document.querySelectorAll('.ratio-btn').forEach((btn) => {
@@ -500,6 +742,119 @@ document.querySelectorAll('.ratio-btn').forEach((btn) => {
     m.bridgeGroup.position.x = -STRING_LENGTH / 2 + r * STRING_LENGTH;
     m.amplitude = 0.28;
     updateUI();
+
+// --- Phase 2: Component Raycasting & Inspector ---
+const inspectorTitle = document.getElementById('inspector-title');
+const inspectorDesc = document.getElementById('inspector-desc');
+
+const partInfo = {
+  flywheel: {
+    title: 'Turbine-Driven Flywheel',
+    desc: 'Stores rotational inertia from the hydroelectric turbines. Its steady angular momentum regulates string tension and drives the electromagnetic excitation cycle that keeps the string in motion.',
+  },
+  coil: {
+    title: 'Electromagnetic Pickup Coil',
+    desc: 'Coupled to the flywheel rotation, the copper coil induces an alternating magnetic field beneath the steel string, converting mechanical energy into sustained standing-wave vibration.',
+  },
+  string: {
+    title: 'Vibrating Monochord String',
+    desc: 'Tensioned between the anchor posts and driven by the flywheel-coil assembly. Its oscillation splits at the movable bridge into two distinct harmonic frequencies.',
+  },
+  bridge: {
+    title: 'Movable Fret Bridge',
+    desc: 'Slides along the graduated rail to divide the string into exact mathematical ratios (e.g., 1:2, 2:3, 3:4), changing the vibrating lengths and pitch of both segments.',
+  },
+  anchor: {
+    title: 'Tensioning Anchor Post',
+    desc: 'Locks the string ends at fixed nodes and transfers the flywheel’s mechanical tensioning force into the resonant steel wire.',
+  },
+};
+
+let selectedPart = null;
+
+function highlightComponent(partType, stringIdx = activeIndex) {
+  selectedPart = partType;
+
+  // Reset all emissive highlights
+  monochords.forEach((m) => {
+    Object.values(m.parts).forEach((meshList) => {
+      meshList.forEach((mesh) => {
+        if (mesh.material && mesh.material.emissive) {
+          mesh.material.emissive.setHex(0x000000);
+          mesh.material.emissiveIntensity = 0;
+        }
+      });
+    });
+  });
+
+  // Apply highlight to selected part on the target string
+  const target = monochords[stringIdx];
+  if (target && target.parts[partType]) {
+    target.parts[partType].forEach((mesh) => {
+      if (mesh.material && mesh.material.emissive) {
+        mesh.material.emissive.setHex(0xf5a623);
+        mesh.material.emissiveIntensity = 0.75;
+      }
+    });
+  }
+
+  // Update inspector UI
+  const info = partInfo[partType];
+  if (info) {
+    inspectorTitle.textContent = info.title;
+    inspectorDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll('.comp-pill').forEach((pill) => {
+    pill.classList.toggle('active', pill.dataset.part === partType);
+  });
+}
+
+document.querySelectorAll('.comp-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    highlightComponent(pill.dataset.part, activeIndex);
+  });
+});
+
+const raycaster = new THREE.Raycaster();
+raycaster.params.Line.threshold = 0.25;
+const pointer = new THREE.Vector2();
+
+function getInteractiveMeshes() {
+  const list = [];
+  monochords.forEach((m) => {
+    Object.values(m.parts).forEach((arr) => list.push(...arr));
+  });
+  return list;
+}
+
+renderer.domElement.addEventListener('pointermove', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+});
+
+renderer.domElement.addEventListener('click', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  if (hits.length > 0) {
+    const { partType, stringIndex } = hits[0].object.userData;
+    if (typeof stringIndex === 'number' && stringIndex !== activeIndex) {
+      activeIndex = stringIndex;
+      document.querySelectorAll('.str-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+      });
+      updateUI();
+    }
+    if (partType) {
+      highlightComponent(partType, activeIndex);
+    }
+  }
+});
     playPluck(m.cfg.baseFreq / r, m.cfg.baseFreq / (1 - r));
   });
 });
@@ -538,6 +893,119 @@ document.querySelectorAll('.cam-btn').forEach((btn) => {
 });
 
 updateUI();
+
+// --- Phase 2: Component Raycasting & Inspector ---
+const inspectorTitle = document.getElementById('inspector-title');
+const inspectorDesc = document.getElementById('inspector-desc');
+
+const partInfo = {
+  flywheel: {
+    title: 'Turbine-Driven Flywheel',
+    desc: 'Stores rotational inertia from the hydroelectric turbines. Its steady angular momentum regulates string tension and drives the electromagnetic excitation cycle that keeps the string in motion.',
+  },
+  coil: {
+    title: 'Electromagnetic Pickup Coil',
+    desc: 'Coupled to the flywheel rotation, the copper coil induces an alternating magnetic field beneath the steel string, converting mechanical energy into sustained standing-wave vibration.',
+  },
+  string: {
+    title: 'Vibrating Monochord String',
+    desc: 'Tensioned between the anchor posts and driven by the flywheel-coil assembly. Its oscillation splits at the movable bridge into two distinct harmonic frequencies.',
+  },
+  bridge: {
+    title: 'Movable Fret Bridge',
+    desc: 'Slides along the graduated rail to divide the string into exact mathematical ratios (e.g., 1:2, 2:3, 3:4), changing the vibrating lengths and pitch of both segments.',
+  },
+  anchor: {
+    title: 'Tensioning Anchor Post',
+    desc: 'Locks the string ends at fixed nodes and transfers the flywheel’s mechanical tensioning force into the resonant steel wire.',
+  },
+};
+
+let selectedPart = null;
+
+function highlightComponent(partType, stringIdx = activeIndex) {
+  selectedPart = partType;
+
+  // Reset all emissive highlights
+  monochords.forEach((m) => {
+    Object.values(m.parts).forEach((meshList) => {
+      meshList.forEach((mesh) => {
+        if (mesh.material && mesh.material.emissive) {
+          mesh.material.emissive.setHex(0x000000);
+          mesh.material.emissiveIntensity = 0;
+        }
+      });
+    });
+  });
+
+  // Apply highlight to selected part on the target string
+  const target = monochords[stringIdx];
+  if (target && target.parts[partType]) {
+    target.parts[partType].forEach((mesh) => {
+      if (mesh.material && mesh.material.emissive) {
+        mesh.material.emissive.setHex(0xf5a623);
+        mesh.material.emissiveIntensity = 0.75;
+      }
+    });
+  }
+
+  // Update inspector UI
+  const info = partInfo[partType];
+  if (info) {
+    inspectorTitle.textContent = info.title;
+    inspectorDesc.textContent = info.desc;
+  }
+
+  document.querySelectorAll('.comp-pill').forEach((pill) => {
+    pill.classList.toggle('active', pill.dataset.part === partType);
+  });
+}
+
+document.querySelectorAll('.comp-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    highlightComponent(pill.dataset.part, activeIndex);
+  });
+});
+
+const raycaster = new THREE.Raycaster();
+raycaster.params.Line.threshold = 0.25;
+const pointer = new THREE.Vector2();
+
+function getInteractiveMeshes() {
+  const list = [];
+  monochords.forEach((m) => {
+    Object.values(m.parts).forEach((arr) => list.push(...arr));
+  });
+  return list;
+}
+
+renderer.domElement.addEventListener('pointermove', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+});
+
+renderer.domElement.addEventListener('click', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  if (hits.length > 0) {
+    const { partType, stringIndex } = hits[0].object.userData;
+    if (typeof stringIndex === 'number' && stringIndex !== activeIndex) {
+      activeIndex = stringIndex;
+      document.querySelectorAll('.str-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+      });
+      updateUI();
+    }
+    if (partType) {
+      highlightComponent(partType, activeIndex);
+    }
+  }
+});
 
 // --- Animation Loop ---
 const clock = new THREE.Clock();

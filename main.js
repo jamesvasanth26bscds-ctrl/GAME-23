@@ -2939,6 +2939,13 @@ if (stabilizeBtn) {
 }
 
 window.addEventListener('keydown', (e) => {
+  if (e.key === '1' || e.key === '2' || e.key === '3') {
+    activeIndex = Number(e.key) - 1;
+    document.querySelectorAll('.str-btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+    });
+    updateUI();
+  }
   if (e.code === 'Space' && spikeActive) {
     e.preventDefault();
     triggerStabilize();

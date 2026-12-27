@@ -3320,9 +3320,10 @@ function animate() {
   }
   particleGeo.attributes.position.needsUpdate = true;
 
-  // Animate flywheels & vibrating strings
+  // Animate flywheels & vibrating strings (Phase 19: faster rotation)
+  const brakeFactor = spikeActive ? 1.35 : 1.0;
   monochords.forEach((m, idx) => {
-    m.flywheelGroup.rotation.z -= dt * (3.2 + idx * 0.6);
+    m.flywheelGroup.rotation.z -= dt * (6.5 + idx * 1.4) * brakeFactor;
     m.amplitude = THREE.MathUtils.lerp(m.amplitude, 0.11, dt * 1.8);
 
     const arr = m.lineGeo.attributes.position.array;

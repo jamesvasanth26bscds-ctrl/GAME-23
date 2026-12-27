@@ -654,6 +654,11 @@ function setBridgeRatio(r) {
     challengeStatus.textContent = 'Stabilize flywheel first!';
     return;
   }
+  const obsR = (obstacleMesh.position.x + STRING_LENGTH / 2) / STRING_LENGTH;
+  if (Math.abs(r - obsR) < 0.035) {
+    challengeStatus.textContent = 'Obstacle blocking bridge!';
+    return;
+  }
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
   m.cfg.ratio = clamped;
@@ -1319,6 +1324,11 @@ loadChallenge(0);
 function setBridgeRatio(r) {
   if (spikeActive) {
     challengeStatus.textContent = 'Stabilize flywheel first!';
+    return;
+  }
+  const obsR = (obstacleMesh.position.x + STRING_LENGTH / 2) / STRING_LENGTH;
+  if (Math.abs(r - obsR) < 0.035) {
+    challengeStatus.textContent = 'Obstacle blocking bridge!';
     return;
   }
   const clamped = Math.min(0.9, Math.max(0.1, r));
@@ -1988,6 +1998,11 @@ loadChallenge(0);
 function setBridgeRatio(r) {
   if (spikeActive) {
     challengeStatus.textContent = 'Stabilize flywheel first!';
+    return;
+  }
+  const obsR = (obstacleMesh.position.x + STRING_LENGTH / 2) / STRING_LENGTH;
+  if (Math.abs(r - obsR) < 0.035) {
+    challengeStatus.textContent = 'Obstacle blocking bridge!';
     return;
   }
   const clamped = Math.min(0.9, Math.max(0.1, r));
@@ -2685,6 +2700,11 @@ function setBridgeRatio(r) {
     challengeStatus.textContent = 'Stabilize flywheel first!';
     return;
   }
+  const obsR = (obstacleMesh.position.x + STRING_LENGTH / 2) / STRING_LENGTH;
+  if (Math.abs(r - obsR) < 0.035) {
+    challengeStatus.textContent = 'Obstacle blocking bridge!';
+    return;
+  }
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
   m.cfg.ratio = clamped;
@@ -3284,6 +3304,14 @@ monochords.forEach((m, idx) => {
   targetIndicators.push(indicator);
 });
 
+// --- Phase 21: Moving Bridge Obstacle ---
+const obstacleMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(0.45, 0.55, 0.95),
+  safetyYellowMat
+);
+obstacleMesh.position.set(0, stringConfigs[0].yBase + 0.35, stringConfigs[0].z);
+scene.add(obstacleMesh);
+
 // --- Animation Loop ---
 const clock = new THREE.Clock();
 
@@ -3411,6 +3439,14 @@ function animate() {
     ind.material.emissiveIntensity = indicatorVis * 0.9;
     ind.position.y = STRING_Y + 0.55 + Math.sin(t * 2.5 + idx) * 0.05;
   });
+
+  // Phase 21: Move mechanical rail obstacle on active assembly
+  const obsRatio = 0.5 + Math.sin(t * 0.85) * 0.32;
+  obstacleMesh.position.set(
+    -STRING_LENGTH / 2 + obsRatio * STRING_LENGTH,
+    monochords[activeIndex].cfg.yBase + 0.35,
+    monochords[activeIndex].cfg.z
+  );
 
   controls.update();
   renderer.render(scene, camera);

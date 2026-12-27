@@ -3388,6 +3388,7 @@ function animate() {
     monochords.forEach((m, idx) => {
       if (spikeActive && idx === spikeAssemblyIdx) {
         m.flywheelGroup.position.y = m.cfg.yBase + 0.8 + Math.sin(t * 40) * 0.06;
+        m.amplitude = 0.28;
       } else {
         m.flywheelGroup.position.y = m.cfg.yBase + 0.8;
       }

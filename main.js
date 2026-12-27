@@ -585,9 +585,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -695,9 +699,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -923,9 +931,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -1066,9 +1078,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -1180,9 +1196,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -1290,9 +1310,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -1518,9 +1542,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -1661,9 +1689,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -1777,9 +1809,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -1887,9 +1923,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -2115,9 +2155,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -2258,9 +2302,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -2400,9 +2448,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -2510,9 +2562,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -2738,9 +2794,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
@@ -2881,9 +2941,13 @@ checkRatioBtn.addEventListener('click', () => {
   if (diff <= 0.012) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
-    totalScore += accuracyPts;
+    const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
+    const visibilityBonus = fogNow < 0.5 ? 50 : 0;
+    const earned = accuracyPts + visibilityBonus;
+    totalScore += earned;
     challengeBox.classList.add('solved');
-    challengeStatus.textContent = `+${accuracyPts} pts`;
+    challengeStatus.textContent =
+      visibilityBonus > 0 ? `+${earned} pts (Fog Bonus!)` : `+${earned} pts`;
     challengeScoreEl.textContent = `Score: ${totalScore}`;
     m.amplitude = 0.34;
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));

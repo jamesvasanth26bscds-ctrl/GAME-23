@@ -485,3 +485,55 @@ input[type="range"] {
   pointer-events: none;
   z-index: 10;
 }
+
+.victory-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 12, 18, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.victory-overlay.hidden {
+  display: none;
+}
+
+.victory-card {
+  width: 400px;
+  background: rgba(13, 21, 30, 0.95);
+  border: 1px solid #2ecc71;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.victory-card h2 {
+  font-size: 22px;
+  margin: 8px 0;
+  color: #fff;
+}
+
+.victory-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.victory-score {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-amber);
+  margin-bottom: 18px;
+}
+
+.victory-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}

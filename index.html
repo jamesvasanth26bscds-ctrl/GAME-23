@@ -20,9 +20,9 @@
   <!-- Phase 1 Introduction & Objective HUD -->
   <aside id="hud-panel" class="hud-panel">
     <div class="hud-header">
-      <span class="phase-badge">PHASE 29</span>
-      <h1>Final Turbine Physics Puzzle</h1>
-      <p class="subtitle">Complete Interconnected Monochord Challenge</p>
+      <span class="phase-badge">PHASE 30</span>
+      <h1>Grand Monochord Victory</h1>
+      <p class="subtitle">Final Calibration &amp; Turbine Resonance</p>
     </div>
 
     <div class="torque-box" id="torque-box">
@@ -144,6 +144,23 @@
 
   <div class="hint-bar">
     Drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan &bull; Use slider or presets to position movable bridges
+  </div>
+
+  <!-- Phase 30: Grand Monochord Victory Overlay -->
+  <div id="victory-overlay" class="victory-overlay hidden">
+    <div class="victory-card">
+      <span class="phase-badge">VICTORY</span>
+      <h2>Grand Monochord Calibrated!</h2>
+      <p>
+        All five flywheel-coil monochord assemblies are in exact harmonic resonance
+        and the hydroelectric turbines are running at peak stability.
+      </p>
+      <div class="victory-score" id="victory-score">Final Score: 0</div>
+      <div class="victory-actions">
+        <button id="victory-replay-btn" class="primary-btn">Replay</button>
+        <button id="victory-menu-btn" class="secondary-btn">Main Menu</button>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="main.js"></script>

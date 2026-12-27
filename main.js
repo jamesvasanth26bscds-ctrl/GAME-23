@@ -634,22 +634,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -771,22 +835,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -1021,22 +1149,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -1186,22 +1378,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -1322,22 +1578,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -1459,22 +1779,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -1709,22 +2093,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -1874,22 +2322,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -2012,22 +2524,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -2149,22 +2725,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -2399,22 +3039,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -2564,22 +3268,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -2728,22 +3496,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -2865,22 +3697,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -3115,22 +4011,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -3280,22 +4240,86 @@ checkRatioBtn.addEventListener('click', () => {
   }
 });
 
+let victoryActive = false;
+const victoryOverlay = document.getElementById('victory-overlay');
+const victoryScoreEl = document.getElementById('victory-score');
+const victoryReplayBtn = document.getElementById('victory-replay-btn');
+const victoryMenuBtn = document.getElementById('victory-menu-btn');
+
+function playVictoryFanfare() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  [220, 277.18, 329.63, 440].forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.14 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 1.8);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 1.85);
+  });
+}
+
+function triggerVictorySequence() {
+  victoryActive = true;
+  spikedAssemblies.clear();
+  if (stabilizeBtn) {
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'System Resonating';
+  }
+  targetIndicators.forEach((ind) => {
+    ind.material.color.setHex(0xf5a623);
+    ind.material.emissive.setHex(0xf5a623);
+    ind.material.opacity = 1.0;
+    ind.material.emissiveIntensity = 1.2;
+  });
+  monochords.forEach((m) => {
+    m.amplitude = 0.24;
+  });
+  playVictoryFanfare();
+  if (victoryScoreEl) {
+    victoryScoreEl.textContent = `Final Score: ${totalScore}`;
+  }
+  if (victoryOverlay) {
+    victoryOverlay.classList.remove('hidden');
+  }
+}
+
+if (victoryReplayBtn) {
+  victoryReplayBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    challengeIdx = 0;
+    totalScore = 0;
+    document.querySelectorAll('.str-btn').forEach((b) => b.classList.remove('completed'));
+    loadChallenge(0);
+  });
+}
+
+if (victoryMenuBtn) {
+  victoryMenuBtn.addEventListener('click', () => {
+    victoryActive = false;
+    if (victoryOverlay) victoryOverlay.classList.add('hidden');
+    camera.position.set(16, 12, 19);
+    controls.target.set(0, 3.2, 0);
+  });
+}
+
 nextChallengeBtn.addEventListener('click', () => {
   if (challengeIdx < challenges.length - 1) {
     challengeIdx += 1;
     loadChallenge(challengeIdx);
-  } else if (nextChallengeBtn.textContent === 'Finish Level 1') {
-    const avg = Math.round(totalScore / challenges.length);
-    challengeLabelEl.textContent = 'LEVEL 1 COMPLETE';
-    challengeStatus.textContent = `${avg}% Avg`;
-    challengeTargetEl.textContent = `Final Score: ${totalScore} / 400`;
-    challengeDescEl.textContent =
-      'You have calibrated all four harmonic ratios on the flywheel-coil monochord!';
-    nextChallengeBtn.textContent = 'Replay Level 1';
   } else {
-    challengeIdx = 0;
-    totalScore = 0;
-    loadChallenge(0);
+    triggerVictorySequence();
   }
 });
 
@@ -3504,9 +4528,9 @@ function animate() {
     coilOutputEl.textContent = `${mv.toFixed(1)} mV`;
   }
 
-  // Phase 28: Ultimate dense drifting fog & full indicator fadeout
-  const fogCycle = (Math.sin(t * 0.45 - Math.PI / 2) + 1) * 0.5; // 0 to 1
-  scene.fog.density = 0.02 + fogCycle * 0.062;
+  // Phase 28 / 30: Ultimate dense drifting fog (clears during Victory)
+  const fogCycle = victoryActive ? 0 : (Math.sin(t * 0.45 - Math.PI / 2) + 1) * 0.5;
+  scene.fog.density = victoryActive ? 0.008 : 0.02 + fogCycle * 0.062;
   const indicatorVis = Math.max(0.0, 1.0 - fogCycle * 1.15);
   targetIndicators.forEach((ind, idx) => {
     ind.material.opacity = indicatorVis;

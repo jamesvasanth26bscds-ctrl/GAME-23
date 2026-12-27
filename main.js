@@ -267,9 +267,19 @@ platformGroup.add(mainDeck);
   platformGroup.add(pillar);
 });
 
+// Mid-pit mechanical platform for Assembly II
+const midPlatform = new THREE.Mesh(
+  new THREE.BoxGeometry(19, 0.35, 2.2),
+  darkSteelMat
+);
+midPlatform.position.set(0, 4.25, 0.5);
+midPlatform.castShadow = true;
+midPlatform.receiveShadow = true;
+platformGroup.add(midPlatform);
+
 // Rear catwalk connecting the two turbine generator housings
 const rearCatwalk = new THREE.Mesh(
-  new THREE.BoxGeometry(16, 0.3, 2.2),
+  new THREE.BoxGeometry(19, 0.3, 2.4),
   darkSteelMat
 );
 rearCatwalk.position.set(0, 5.4, -3.5);
@@ -295,9 +305,9 @@ addRailing(-11.8, 8.8, 11.8, 8.8, 3.4);
 
 // --- Flywheel-Coil Monochord Assemblies & Vibrating Strings ---
 const stringConfigs = [
-  { name: 'String I', baseFreq: 110.0, z: 3.2, ratio: 0.32 },
-  { name: 'String II', baseFreq: 146.83, z: 5.2, ratio: 0.6667 },
-  { name: 'String III', baseFreq: 220.0, z: 7.2, ratio: 0.75 },
+  { name: 'Assembly I (Deck)', baseFreq: 110.0, z: 5.2, yBase: 3.55, ratio: 0.32 },
+  { name: 'Assembly II (Mid)', baseFreq: 146.83, z: 0.5, yBase: 4.55, ratio: 0.6667 },
+  { name: 'Assembly III (Rear)', baseFreq: 220.0, z: -3.5, yBase: 5.65, ratio: 0.75 },
 ];
 
 const STRING_LENGTH = 16.0; // from x = -8 to x = +8
@@ -310,12 +320,14 @@ stringConfigs.forEach((cfg, idx) => {
   const group = new THREE.Group();
   scene.add(group);
 
+  const stringY = cfg.yBase + 0.8;
+
   // Graduated rail bed
   const railBed = new THREE.Mesh(
     new THREE.BoxGeometry(STRING_LENGTH + 1.2, 0.22, 0.7),
     darkSteelMat
   );
-  railBed.position.set(0, 3.55, cfg.z);
+  railBed.position.set(0, cfg.yBase, cfg.z);
   railBed.receiveShadow = true;
   group.add(railBed);
 
@@ -325,7 +337,7 @@ stringConfigs.forEach((cfg, idx) => {
       new THREE.BoxGeometry(0.06, 0.04, 0.76),
       mark === 0.5 ? safetyYellowMat : brushedSteelMat
     );
-    tick.position.set(-STRING_LENGTH / 2 + mark * STRING_LENGTH, 3.68, cfg.z);
+    tick.position.set(-STRING_LENGTH / 2 + mark * STRING_LENGTH, cfg.yBase + 0.13, cfg.z);
     group.add(tick);
   });
 
@@ -336,7 +348,7 @@ stringConfigs.forEach((cfg, idx) => {
       new THREE.CylinderGeometry(0.18, 0.24, 1.1, 14),
       brassMat.clone()
     );
-    post.position.set(xEnd, 4.0, cfg.z);
+    post.position.set(xEnd, cfg.yBase + 0.45, cfg.z);
     post.castShadow = true;
     post.userData = { partType: 'anchor', stringIndex: idx };
     group.add(post);
@@ -345,7 +357,7 @@ stringConfigs.forEach((cfg, idx) => {
 
   // Flywheel-Coil Assembly on the left end
   const flywheelGroup = new THREE.Group();
-  flywheelGroup.position.set(-STRING_LENGTH / 2 - 0.85, 4.35, cfg.z);
+  flywheelGroup.position.set(-STRING_LENGTH / 2 - 0.85, stringY, cfg.z);
   const wheel = new THREE.Mesh(
     new THREE.CylinderGeometry(0.65, 0.65, 0.18, 28),
     brassMat.clone()
@@ -3111,7 +3123,7 @@ function animate() {
       }
 
       arr[i * 3] = x;
-      arr[i * 3 + 1] = STRING_Y + yOffset;
+      arr[i * 3 + 1] = m.cfg.yBase + 0.8 + yOffset;
       arr[i * 3 + 2] = m.cfg.z;
     }
     m.lineGeo.attributes.position.needsUpdate = true;

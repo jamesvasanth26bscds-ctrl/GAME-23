@@ -609,6 +609,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -723,6 +731,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -955,6 +971,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -1102,6 +1126,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -1220,6 +1252,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -1334,6 +1374,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -1566,6 +1614,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -1713,6 +1769,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -1833,6 +1897,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -1947,6 +2019,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -2179,6 +2259,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -2326,6 +2414,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -2472,6 +2568,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -2586,6 +2690,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -2818,6 +2930,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }
@@ -2965,6 +3085,14 @@ checkRatioBtn.addEventListener('click', () => {
     playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
     checkRatioBtn.disabled = true;
     nextChallengeBtn.disabled = false;
+
+    // Highlight completed assembly in HUD and 3D
+    const activeBtn = document.querySelector(`.str-btn[data-index="${activeIndex}"]`);
+    if (activeBtn) activeBtn.classList.add('completed');
+    if (targetIndicators[activeIndex]) {
+      targetIndicators[activeIndex].material.color.setHex(0x2ecc71);
+      targetIndicators[activeIndex].material.emissive.setHex(0x2ecc71);
+    }
   } else {
     challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
   }

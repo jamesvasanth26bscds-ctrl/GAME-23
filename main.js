@@ -3433,7 +3433,7 @@ function animate() {
   // Phase 10 / 17: Faster drifting fog & fading target indicators
   const fogCycle = (Math.sin(t * 0.45 - Math.PI / 2) + 1) * 0.5; // 0 to 1
   scene.fog.density = 0.016 + fogCycle * 0.052;
-  const indicatorVis = Math.max(0.12, 1.0 - fogCycle * 0.85);
+  const indicatorVis = Math.max(0.0, 1.0 - fogCycle * 1.15);
   targetIndicators.forEach((ind, idx) => {
     ind.material.opacity = indicatorVis;
     ind.material.emissiveIntensity = indicatorVis * 0.9;

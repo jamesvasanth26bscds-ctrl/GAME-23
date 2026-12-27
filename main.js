@@ -554,10 +554,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -594,7 +600,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -676,10 +682,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -716,7 +728,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -916,10 +928,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -956,7 +974,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -1071,10 +1089,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -1111,7 +1135,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -1197,10 +1221,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -1237,7 +1267,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -1319,10 +1349,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -1359,7 +1395,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -1559,10 +1595,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -1599,7 +1641,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -1714,10 +1756,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -1754,7 +1802,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -1842,10 +1890,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -1882,7 +1936,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -1964,10 +2018,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -2004,7 +2064,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -2204,10 +2264,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -2244,7 +2310,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -2359,10 +2425,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -2399,7 +2471,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -2513,10 +2585,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -2553,7 +2631,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -2635,10 +2713,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -2675,7 +2759,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -2875,10 +2959,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -2915,7 +3005,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;
@@ -3030,10 +3120,16 @@ const challenges = [
     desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
   },
   {
-    label: 'PUZZLE 4 / 4',
-    target: 0.8,
-    title: 'Target: 4 : 5 (Major Third)',
-    desc: 'Position the movable bridge at 0.800 (80.0%) to complete Level 1 with a 4:5 major third.',
+    label: 'PUZZLE 4 / 5',
+    target: 0.625,
+    title: 'Target: 5 : 8 (Minor Sixth)',
+    desc: 'Use Shift + Arrow Keys or fine slider control to hit 0.625 (62.5%).',
+  },
+  {
+    label: 'PUZZLE 5 / 5',
+    target: 0.8333,
+    title: 'Target: 5 : 6 (Minor Third)',
+    desc: 'Align the bridge to 0.833 (83.3%) within ±0.8% tolerance.',
   },
 ];
 
@@ -3070,7 +3166,7 @@ checkRatioBtn.addEventListener('click', () => {
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
 
-  if (diff <= 0.012) {
+  if (diff <= 0.008) {
     puzzleSolved = true;
     const accuracyPts = Math.max(50, Math.min(100, Math.round(100 - diff * 2500)));
     const fogNow = (Math.sin(clock.getElapsedTime() * 0.25 - Math.PI / 2) + 1) * 0.5;

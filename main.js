@@ -478,8 +478,24 @@ function updateUI() {
 
   const fLeft = m.cfg.baseFreq / r;
   const fRight = m.cfg.baseFreq / (1 - r);
-  freqLeftEl.textContent = `${fLeft.toFixed(1)} Hz`;
-  freqRightEl.textContent = `${fRight.toFixed(1)} Hz`;
+  const leftPct = (r * 100).toFixed(1);
+  const rightPct = ((1 - r) * 100).toFixed(1);
+  freqLeftEl.textContent = `${leftPct}% • ${fLeft.toFixed(1)} Hz`;
+  freqRightEl.textContent = `${rightPct}% • ${fRight.toFixed(1)} Hz`;
+
+  const tutorialNote = document.getElementById('tutorial-note');
+  if (tutorialNote) {
+    if (Math.abs(r - 0.5) < 0.015) {
+      tutorialNote.innerHTML =
+        'Both segments are <strong>equal length (50% / 50%)</strong>, so they vibrate at the exact same speed and pitch.';
+    } else if (r < 0.5) {
+      tutorialNote.innerHTML =
+        `The <strong>left segment (${leftPct}%)</strong> is shorter and vibrates <strong>faster</strong> (${fLeft.toFixed(0)} Hz), while the <strong>right segment (${rightPct}%)</strong> is longer and slower (${fRight.toFixed(0)} Hz).`;
+    } else {
+      tutorialNote.innerHTML =
+        `The <strong>right segment (${rightPct}%)</strong> is shorter and vibrates <strong>faster</strong> (${fRight.toFixed(0)} Hz), while the <strong>left segment (${leftPct}%)</strong> is longer and slower (${fLeft.toFixed(0)} Hz).`;
+    }
+  }
 
   monochords.forEach((item, idx) => {
     item.stringLine.material.color.setHex(
@@ -1056,19 +1072,22 @@ function animate() {
       const x = -STRING_LENGTH / 2 + u * STRING_LENGTH;
       let yOffset = 0;
 
+      const leftSpeed = 14 / Math.max(m.cfg.ratio, 0.15);
+      const rightSpeed = 14 / Math.max(1 - m.cfg.ratio, 0.15);
+
       if (x <= bridgeX) {
         const segU = (x + STRING_LENGTH / 2) / (bridgeX + STRING_LENGTH / 2);
         yOffset =
           Math.sin(segU * Math.PI) *
-          Math.sin(t * (26 + idx * 5)) *
+          Math.sin(t * leftSpeed) *
           m.amplitude;
       } else {
         const segU = (x - bridgeX) / (STRING_LENGTH / 2 - bridgeX);
         yOffset =
           Math.sin(segU * Math.PI) *
-          Math.sin(t * (34 + idx * 7)) *
+          Math.sin(t * rightSpeed) *
           m.amplitude *
-          0.85;
+          0.9;
       }
 
       arr[i * 3] = x;

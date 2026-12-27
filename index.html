@@ -20,17 +20,16 @@
   <!-- Phase 1 Introduction & Objective HUD -->
   <aside id="hud-panel" class="hud-panel">
     <div class="hud-header">
-      <span class="phase-badge">PHASE 2</span>
-      <h1>Monochord Instrument</h1>
-      <p class="subtitle">Interactive Flywheel-Coil Assembly</p>
+      <span class="phase-badge">PHASE 3</span>
+      <h1>Vibrating String Tutorial</h1>
+      <p class="subtitle">String Length &amp; Standing-Wave Patterns</p>
     </div>
 
     <div class="objective-box">
-      <h2>Instrument Guide</h2>
-      <p>
-        Click any component on the 3D monochord assembly—or select it below—to
-        highlight it and see how the <strong>flywheel</strong> drives and regulates
-        <strong>string movement</strong>.
+      <h2>How Bridge Position Works</h2>
+      <p id="tutorial-note">
+        Moving the bridge divides the string into two lengths. A <strong>shorter segment</strong>
+        vibrates faster (higher pitch), while a <strong>longer segment</strong> vibrates slower (lower pitch).
       </p>
     </div>
 
@@ -79,12 +78,12 @@
 
       <div class="telemetry-grid">
         <div class="telemetry-card">
-          <span class="t-label">Left Segment</span>
-          <span id="freq-left" class="t-value">220.0 Hz</span>
+          <span class="t-label">Left Length &amp; Freq</span>
+          <span id="freq-left" class="t-value">50.0% &bull; 220.0 Hz</span>
         </div>
         <div class="telemetry-card">
-          <span class="t-label">Right Segment</span>
-          <span id="freq-right" class="t-value">220.0 Hz</span>
+          <span class="t-label">Right Length &amp; Freq</span>
+          <span id="freq-right" class="t-value">50.0% &bull; 220.0 Hz</span>
         </div>
         <div class="telemetry-card">
           <span class="t-label">Turbine RPM</span>

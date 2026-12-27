@@ -20,9 +20,23 @@
   <!-- Phase 1 Introduction & Objective HUD -->
   <aside id="hud-panel" class="hud-panel">
     <div class="hud-header">
-      <span class="phase-badge">PHASE 6</span>
-      <h1>Level 1 Final Test</h1>
-      <p class="subtitle">Multi-Ratio Monochord Calibration</p>
+      <span class="phase-badge">PHASE 7</span>
+      <h1>Torque System Introduction</h1>
+      <p class="subtitle">Flywheel Backspin &amp; Bridge Resistance</p>
+    </div>
+
+    <div class="torque-box" id="torque-box">
+      <div class="torque-header">
+        <span class="torque-label">BACKSPIN TORQUE METER</span>
+        <span class="torque-val" id="torque-val">42% (Nominal)</span>
+      </div>
+      <div class="torque-bar-bg">
+        <div class="torque-bar-fill" id="torque-bar-fill"></div>
+      </div>
+      <p class="torque-desc" id="torque-desc">
+        Flywheel rotation generates <strong>backspin torque</strong>. When torque exceeds
+        <strong>75%</strong>, excessive load causes <strong>bridge drag &amp; slip</strong>.
+      </p>
     </div>
 
     <div class="challenge-box" id="challenge-box">

@@ -2979,7 +2979,31 @@ function animate() {
     m.lineGeo.attributes.position.needsUpdate = true;
   });
 
-  // Subtle live telemetry jitter
+  // Subtle live telemetry jitter & Phase 7 backspin torque meter
+  const torqueBox = document.getElementById('torque-box');
+  const torqueValEl = document.getElementById('torque-val');
+  const torqueBarFill = document.getElementById('torque-bar-fill');
+  const torquePct = Math.round(52 + Math.sin(t * 0.9) * 34);
+
+  if (torqueBarFill && torqueValEl && torqueBox) {
+    torqueBarFill.style.width = `${torquePct}%`;
+    const isHigh = torquePct > 75;
+    torqueBox.classList.toggle('high-torque', isHigh);
+    torqueValEl.textContent = isHigh
+      ? `${torquePct}% (EXCESSIVE!)`
+      : `${torquePct}% (Nominal)`;
+
+    // Excessive backspin torque causes slight bridge slip toward the flywheel
+    if (isHigh && !isDraggingBridge && !puzzleSolved) {
+      const m = monochords[activeIndex];
+      const nextR = Math.max(0.1, m.cfg.ratio - dt * 0.015);
+      m.cfg.ratio = nextR;
+      m.bridgeGroup.position.x = -STRING_LENGTH / 2 + nextR * STRING_LENGTH;
+      bridgeSlider.value = nextR;
+      ratioReadout.textContent = formatRatio(nextR);
+    }
+  }
+
   if (Math.floor(t * 4) !== Math.floor((t - dt) * 4)) {
     const rpm = 141 + Math.sin(t * 0.8) * 2.4;
     turbineRpmEl.textContent = `${rpm.toFixed(0)} RPM`;

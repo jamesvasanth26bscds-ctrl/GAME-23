@@ -656,8 +656,8 @@ nextChallengeBtn.addEventListener('click', () => {
 loadChallenge(0);
 
 function setBridgeRatio(r) {
-  if (spikeActive) {
-    challengeStatus.textContent = 'Stabilize flywheel first!';
+  if (spikedAssemblies.has(activeIndex)) {
+    challengeStatus.textContent = 'Stabilize this assembly first!';
     return;
   }
   const obsR = (obstacleMesh.position.x + STRING_LENGTH / 2) / STRING_LENGTH;
@@ -1344,8 +1344,8 @@ nextChallengeBtn.addEventListener('click', () => {
 loadChallenge(0);
 
 function setBridgeRatio(r) {
-  if (spikeActive) {
-    challengeStatus.textContent = 'Stabilize flywheel first!';
+  if (spikedAssemblies.has(activeIndex)) {
+    challengeStatus.textContent = 'Stabilize this assembly first!';
     return;
   }
   const obsR = (obstacleMesh.position.x + STRING_LENGTH / 2) / STRING_LENGTH;
@@ -2034,8 +2034,8 @@ nextChallengeBtn.addEventListener('click', () => {
 loadChallenge(0);
 
 function setBridgeRatio(r) {
-  if (spikeActive) {
-    challengeStatus.textContent = 'Stabilize flywheel first!';
+  if (spikedAssemblies.has(activeIndex)) {
+    challengeStatus.textContent = 'Stabilize this assembly first!';
     return;
   }
   const obsR = (obstacleMesh.position.x + STRING_LENGTH / 2) / STRING_LENGTH;
@@ -2750,8 +2750,8 @@ nextChallengeBtn.addEventListener('click', () => {
 loadChallenge(0);
 
 function setBridgeRatio(r) {
-  if (spikeActive) {
-    challengeStatus.textContent = 'Stabilize flywheel first!';
+  if (spikedAssemblies.has(activeIndex)) {
+    challengeStatus.textContent = 'Stabilize this assembly first!';
     return;
   }
   const obsR = (obstacleMesh.position.x + STRING_LENGTH / 2) / STRING_LENGTH;
@@ -3307,22 +3307,27 @@ loadChallenge(0);
   }
 });
 
-// --- Phase 8 / 16: Backspin Spike & Assembly-Specific Stabilization ---
-let spikeActive = false;
-let spikeAssemblyIdx = 0;
+// --- Phase 27: Simultaneous Multi-Assembly Backspin Spikes ---
+let spikedAssemblies = new Set();
 let nextSpikeTime = 5.0;
 const stabilizeBtn = document.getElementById('stabilize-btn');
 
 function triggerStabilize() {
-  if (!spikeActive) return;
-  if (activeIndex !== spikeAssemblyIdx) {
-    challengeStatus.textContent = `Select Assembly ${spikeAssemblyIdx + 1} to stabilize!`;
+  if (spikedAssemblies.size === 0) return;
+  if (!spikedAssemblies.has(activeIndex)) {
+    const first = [...spikedAssemblies][0] + 1;
+    challengeStatus.textContent = `Select Assembly ${first} to stabilize!`;
     return;
   }
-  spikeActive = false;
-  nextSpikeTime = clock.getElapsedTime() + 9 + Math.random() * 6;
-  stabilizeBtn.disabled = true;
-  stabilizeBtn.textContent = 'Instrument Stable';
+  spikedAssemblies.delete(activeIndex);
+  if (spikedAssemblies.size === 0) {
+    nextSpikeTime = clock.getElapsedTime() + 9 + Math.random() * 5;
+    stabilizeBtn.disabled = true;
+    stabilizeBtn.textContent = 'All Assemblies Stable';
+  } else {
+    const list = [...spikedAssemblies].map((i) => i + 1).join(', ');
+    stabilizeBtn.textContent = `Stabilize Assembly ${list} (Space)`;
+  }
 }
 
 if (stabilizeBtn) {
@@ -3337,7 +3342,7 @@ window.addEventListener('keydown', (e) => {
     });
     updateUI();
   }
-  if (e.code === 'Space' && spikeActive) {
+  if (e.code === 'Space' && spikedAssemblies.size > 0) {
     e.preventDefault();
     triggerStabilize();
   }
@@ -3453,17 +3458,20 @@ function animate() {
     m.lineGeo.attributes.position.needsUpdate = true;
   });
 
-  // Phase 8 / 16: Trigger periodic backspin torque spikes on a specific assembly
-  if (!spikeActive && t >= nextSpikeTime) {
-    spikeActive = true;
-    spikeAssemblyIdx = Math.floor(Math.random() * monochords.length);
+  // Phase 27: Trigger simultaneous backspin torque spikes on 2 assemblies
+  if (spikedAssemblies.size === 0 && t >= nextSpikeTime) {
+    const a = Math.floor(Math.random() * monochords.length);
+    const b = (a + 1 + Math.floor(Math.random() * (monochords.length - 1))) % monochords.length;
+    spikedAssemblies.add(a);
+    spikedAssemblies.add(b);
     if (stabilizeBtn) {
       stabilizeBtn.disabled = false;
-      stabilizeBtn.textContent = `Stabilize Assembly ${spikeAssemblyIdx + 1} (Space)`;
+      stabilizeBtn.textContent = `Stabilize Assemblies ${a + 1}, ${b + 1} (Space)`;
     }
   }
 
-  // Subtle live telemetry jitter & Phase 7/8 backspin torque meter
+  // Subtle live telemetry jitter & Phase 7/8/27 backspin torque meter
+  const spikeActive = spikedAssemblies.size > 0;
   const torqueBox = document.getElementById('torque-box');
   const torqueValEl = document.getElementById('torque-val');
   const torqueBarFill = document.getElementById('torque-bar-fill');
@@ -3476,11 +3484,11 @@ function animate() {
     const isHigh = torquePct > 75;
     torqueBox.classList.toggle('high-torque', isHigh);
     torqueValEl.textContent = spikeActive
-      ? `${torquePct}% (BACKSPIN SPIKE!)`
+      ? `${torquePct}% (SPIKE: #${[...spikedAssemblies].map((i) => i + 1).join(', #')})`
       : `${torquePct}% (Nominal)`;
 
     monochords.forEach((m, idx) => {
-      if (spikeActive && idx === spikeAssemblyIdx) {
+      if (spikedAssemblies.has(idx)) {
         m.flywheelGroup.position.y = m.cfg.yBase + 0.8 + Math.sin(t * 40) * 0.06;
         m.amplitude = 0.28;
       } else {

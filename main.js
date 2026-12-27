@@ -3221,13 +3221,18 @@ loadChallenge(0);
   }
 });
 
-// --- Phase 8: Backspin Spike & Stabilization ---
+// --- Phase 8 / 16: Backspin Spike & Assembly-Specific Stabilization ---
 let spikeActive = false;
+let spikeAssemblyIdx = 0;
 let nextSpikeTime = 5.0;
 const stabilizeBtn = document.getElementById('stabilize-btn');
 
 function triggerStabilize() {
   if (!spikeActive) return;
+  if (activeIndex !== spikeAssemblyIdx) {
+    challengeStatus.textContent = `Select Assembly ${spikeAssemblyIdx + 1} to stabilize!`;
+    return;
+  }
   spikeActive = false;
   nextSpikeTime = clock.getElapsedTime() + 9 + Math.random() * 6;
   stabilizeBtn.disabled = true;
@@ -3353,12 +3358,13 @@ function animate() {
     m.lineGeo.attributes.position.needsUpdate = true;
   });
 
-  // Phase 8: Trigger periodic backspin torque spikes
+  // Phase 8 / 16: Trigger periodic backspin torque spikes on a specific assembly
   if (!spikeActive && t >= nextSpikeTime) {
     spikeActive = true;
+    spikeAssemblyIdx = Math.floor(Math.random() * monochords.length);
     if (stabilizeBtn) {
       stabilizeBtn.disabled = false;
-      stabilizeBtn.textContent = 'Stabilize Flywheel (Space)';
+      stabilizeBtn.textContent = `Stabilize Assembly ${spikeAssemblyIdx + 1} (Space)`;
     }
   }
 
@@ -3378,12 +3384,13 @@ function animate() {
       ? `${torquePct}% (BACKSPIN SPIKE!)`
       : `${torquePct}% (Nominal)`;
 
-    if (spikeActive) {
-      monochords[activeIndex].flywheelGroup.position.y =
-        4.35 + Math.sin(t * 40) * 0.05;
-    } else {
-      monochords[activeIndex].flywheelGroup.position.y = 4.35;
-    }
+    monochords.forEach((m, idx) => {
+      if (spikeActive && idx === spikeAssemblyIdx) {
+        m.flywheelGroup.position.y = m.cfg.yBase + 0.8 + Math.sin(t * 40) * 0.06;
+      } else {
+        m.flywheelGroup.position.y = m.cfg.yBase + 0.8;
+      }
+    });
   }
 
   if (Math.floor(t * 4) !== Math.floor((t - dt) * 4)) {

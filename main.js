@@ -305,9 +305,11 @@ addRailing(-11.8, 8.8, 11.8, 8.8, 3.4);
 
 // --- Flywheel-Coil Monochord Assemblies & Vibrating Strings ---
 const stringConfigs = [
-  { name: 'Assembly I (Deck)', baseFreq: 110.0, z: 5.2, yBase: 3.55, ratio: 0.32 },
-  { name: 'Assembly II (Mid)', baseFreq: 146.83, z: 0.5, yBase: 4.55, ratio: 0.6667 },
-  { name: 'Assembly III (Rear)', baseFreq: 220.0, z: -3.5, yBase: 5.65, ratio: 0.75 },
+  { name: 'Assembly I (Deck)', baseFreq: 110.0, z: 6.2, yBase: 3.55, ratio: 0.32 },
+  { name: 'Assembly II (Front)', baseFreq: 130.81, z: 3.6, yBase: 3.55, ratio: 0.5 },
+  { name: 'Assembly III (Mid)', baseFreq: 146.83, z: 0.5, yBase: 4.55, ratio: 0.6667 },
+  { name: 'Assembly IV (Rear)', baseFreq: 196.0, z: -3.5, yBase: 5.65, ratio: 0.75 },
+  { name: 'Assembly V (Upper)', baseFreq: 220.0, z: -6.2, yBase: 6.45, ratio: 0.8 },
 ];
 
 const STRING_LENGTH = 16.0; // from x = -8 to x = +8
@@ -3264,7 +3266,7 @@ if (stabilizeBtn) {
 }
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === '1' || e.key === '2' || e.key === '3') {
+  if (['1', '2', '3', '4', '5'].includes(e.key)) {
     activeIndex = Number(e.key) - 1;
     document.querySelectorAll('.str-btn').forEach((b) => {
       b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
@@ -3278,7 +3280,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 // --- Phase 10: Drifting Fog & Fading Target Indicators ---
-const targetTargets = [0.5, 0.6667, 0.75];
+const targetTargets = [0.5, 0.6667, 0.75, 0.625, 0.8];
 const targetIndicators = [];
 
 monochords.forEach((m, idx) => {

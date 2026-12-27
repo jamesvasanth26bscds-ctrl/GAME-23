@@ -598,6 +598,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -731,6 +735,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -977,6 +985,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -1138,6 +1150,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -1270,6 +1286,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -1403,6 +1423,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -1649,6 +1673,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -1810,6 +1838,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -1944,6 +1976,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -2077,6 +2113,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -2323,6 +2363,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -2484,6 +2528,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -2644,6 +2692,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -2777,6 +2829,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -3023,6 +3079,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);
@@ -3184,6 +3244,10 @@ function loadChallenge(idx) {
 
 checkRatioBtn.addEventListener('click', () => {
   if (puzzleSolved) return;
+  if (activeIndex !== challengeIdx) {
+    challengeStatus.textContent = `Select Assembly ${challengeIdx + 1} first!`;
+    return;
+  }
   const c = challenges[challengeIdx];
   const m = monochords[activeIndex];
   const diff = Math.abs(m.cfg.ratio - c.target);

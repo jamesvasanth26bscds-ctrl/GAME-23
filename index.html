@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase 1 – Hydroelectric Turbine Pit &amp; Monochord Ratios</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Phase 1 Introduction & Objective HUD -->
+  <aside id="hud-panel" class="hud-panel">
+    <div class="hud-header">
+      <span class="phase-badge">PHASE 1</span>
+      <h1>Hydroelectric Turbine Pit</h1>
+      <p class="subtitle">Harmonic Monochord &amp; Ratio Calibration</p>
+    </div>
+
+    <div class="objective-box">
+      <h2>Objective</h2>
+      <p>
+        Divide the vibrating monochord strings into <strong>exact mathematical ratios</strong>
+        using the movable bridges. Each bridge position partitions the string into two
+        resonating segments powered by the turbine flywheel-coil assemblies.
+      </p>
+    </div>
+
+    <div class="controls-section">
+      <h3>Active String &amp; Bridge</h3>
+      <div class="string-selector" id="string-selector">
+        <button class="str-btn active" data-index="0">String I (110 Hz)</button>
+        <button class="str-btn" data-index="1">String II (146.8 Hz)</button>
+        <button class="str-btn" data-index="2">String III (220 Hz)</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Movable Bridge Position</span>
+          <span id="ratio-readout" class="mono-val">1 : 2 (0.500)</span>
+        </div>
+        <input type="range" id="bridge-slider" min="0.1" max="0.9" step="0.001" value="0.5" />
+      </div>
+
+      <div class="preset-ratios">
+        <span class="preset-label">Exact Ratios:</span>
+        <button class="ratio-btn active" data-ratio="0.5" data-label="1:2">1:2 Octave</button>
+        <button class="ratio-btn" data-ratio="0.6667" data-label="2:3">2:3 Fifth</button>
+        <button class="ratio-btn" data-ratio="0.75" data-label="3:4">3:4 Fourth</button>
+        <button class="ratio-btn" data-ratio="0.8" data-label="4:5">4:5 Maj 3rd</button>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="telemetry-card">
+          <span class="t-label">Left Segment</span>
+          <span id="freq-left" class="t-value">220.0 Hz</span>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Right Segment</span>
+          <span id="freq-right" class="t-value">220.0 Hz</span>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Turbine RPM</span>
+          <span id="turbine-rpm" class="t-value">142 RPM</span>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Coil Output</span>
+          <span id="coil-output" class="t-value">98.4 mV</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="pluck-btn" class="primary-btn">Pluck String</button>
+        <button id="audio-toggle" class="secondary-btn">Audio: Off</button>
+      </div>
+    </div>
+
+    <div class="camera-presets">
+      <span>Camera:</span>
+      <button class="cam-btn active" data-cam="overview">Pit Overview</button>
+      <button class="cam-btn" data-cam="monochord">Monochord Deck</button>
+      <button class="cam-btn" data-cam="turbine">Turbine Pit</button>
+    </div>
+  </aside>
+
+  <div class="hint-bar">
+    Drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan &bull; Use slider or presets to position movable bridges
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

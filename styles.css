@@ -123,6 +123,13 @@ html, body {
   color: var(--accent-cyan);
 }
 
+.challenge-score {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
 .challenge-status {
   font-size: 10.5px;
   font-weight: 600;

@@ -2952,6 +2952,33 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
+// --- Phase 10: Drifting Fog & Fading Target Indicators ---
+const targetTargets = [0.5, 0.6667, 0.75];
+const targetIndicators = [];
+
+monochords.forEach((m, idx) => {
+  const targetRatio = targetTargets[idx];
+  const indMat = new THREE.MeshStandardMaterial({
+    color: 0x4fd1e8,
+    emissive: 0x4fd1e8,
+    emissiveIntensity: 0.9,
+    transparent: true,
+    opacity: 0.9,
+  });
+  const indicator = new THREE.Mesh(
+    new THREE.ConeGeometry(0.18, 0.45, 12),
+    indMat
+  );
+  indicator.rotation.x = Math.PI;
+  indicator.position.set(
+    -STRING_LENGTH / 2 + targetRatio * STRING_LENGTH,
+    STRING_Y + 0.55,
+    m.cfg.z
+  );
+  scene.add(indicator);
+  targetIndicators.push(indicator);
+});
+
 // --- Animation Loop ---
 const clock = new THREE.Clock();
 
@@ -3065,6 +3092,16 @@ function animate() {
     const mv = 96 + Math.cos(t * 1.3) * 3.5;
     coilOutputEl.textContent = `${mv.toFixed(1)} mV`;
   }
+
+  // Phase 10: Drifting fog & fading target indicators
+  const fogCycle = (Math.sin(t * 0.25 - Math.PI / 2) + 1) * 0.5; // 0 to 1
+  scene.fog.density = 0.016 + fogCycle * 0.042;
+  const indicatorVis = Math.max(0.12, 1.0 - fogCycle * 0.85);
+  targetIndicators.forEach((ind, idx) => {
+    ind.material.opacity = indicatorVis;
+    ind.material.emissiveIntensity = indicatorVis * 0.9;
+    ind.position.y = STRING_Y + 0.55 + Math.sin(t * 2.5 + idx) * 0.05;
+  });
 
   controls.update();
   renderer.render(scene, camera);

@@ -295,7 +295,7 @@ addRailing(-11.8, 8.8, 11.8, 8.8, 3.4);
 
 // --- Flywheel-Coil Monochord Assemblies & Vibrating Strings ---
 const stringConfigs = [
-  { name: 'String I', baseFreq: 110.0, z: 3.2, ratio: 0.5 },
+  { name: 'String I', baseFreq: 110.0, z: 3.2, ratio: 0.32 },
   { name: 'String II', baseFreq: 146.83, z: 5.2, ratio: 0.6667 },
   { name: 'String III', baseFreq: 220.0, z: 7.2, ratio: 0.75 },
 ];
@@ -521,6 +521,71 @@ document.querySelectorAll('.str-btn').forEach((btn) => {
     activeIndex = Number(btn.dataset.index);
     updateUI();
 
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
+
 function setBridgeRatio(r) {
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
@@ -528,6 +593,71 @@ function setBridgeRatio(r) {
   m.bridgeGroup.position.x = -STRING_LENGTH / 2 + clamped * STRING_LENGTH;
   document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
   updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
 }
 
 bridgeSlider.addEventListener('input', (e) => {
@@ -658,6 +788,71 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
         b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
       });
       updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
     }
     isDraggingBridge = true;
     controls.enabled = false;
@@ -703,6 +898,71 @@ renderer.domElement.addEventListener('click', (e) => {
         b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
       });
       updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
     }
     if (partType) {
       highlightComponent(partType, activeIndex);
@@ -720,6 +980,71 @@ bridgeSlider.addEventListener('input', (e) => {
   document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
   updateUI();
 
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
+
 function setBridgeRatio(r) {
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
@@ -727,6 +1052,71 @@ function setBridgeRatio(r) {
   m.bridgeGroup.position.x = -STRING_LENGTH / 2 + clamped * STRING_LENGTH;
   document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
   updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
 }
 
 bridgeSlider.addEventListener('input', (e) => {
@@ -857,6 +1247,71 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
         b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
       });
       updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
     }
     isDraggingBridge = true;
     controls.enabled = false;
@@ -902,6 +1357,71 @@ renderer.domElement.addEventListener('click', (e) => {
         b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
       });
       updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
     }
     if (partType) {
       highlightComponent(partType, activeIndex);
@@ -921,6 +1441,71 @@ document.querySelectorAll('.ratio-btn').forEach((btn) => {
     m.amplitude = 0.28;
     updateUI();
 
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
+
 function setBridgeRatio(r) {
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
@@ -928,6 +1513,71 @@ function setBridgeRatio(r) {
   m.bridgeGroup.position.x = -STRING_LENGTH / 2 + clamped * STRING_LENGTH;
   document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
   updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
 }
 
 bridgeSlider.addEventListener('input', (e) => {
@@ -1058,6 +1708,71 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
         b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
       });
       updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
     }
     isDraggingBridge = true;
     controls.enabled = false;
@@ -1103,6 +1818,71 @@ renderer.domElement.addEventListener('click', (e) => {
         b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
       });
       updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
     }
     if (partType) {
       highlightComponent(partType, activeIndex);
@@ -1148,6 +1928,71 @@ document.querySelectorAll('.cam-btn').forEach((btn) => {
 
 updateUI();
 
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
+
 function setBridgeRatio(r) {
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
@@ -1155,6 +2000,71 @@ function setBridgeRatio(r) {
   m.bridgeGroup.position.x = -STRING_LENGTH / 2 + clamped * STRING_LENGTH;
   document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
   updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
 }
 
 bridgeSlider.addEventListener('input', (e) => {
@@ -1285,6 +2195,71 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
         b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
       });
       updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
     }
     isDraggingBridge = true;
     controls.enabled = false;
@@ -1330,6 +2305,71 @@ renderer.domElement.addEventListener('click', (e) => {
         b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
       });
       updateUI();
+
+// --- Phase 5: First Exact String Ratio Challenge ---
+const challenges = [
+  {
+    label: 'CHALLENGE 1',
+    target: 0.5,
+    title: 'Target: 1 : 2 (Octave)',
+    desc: 'Position the movable bridge at 0.500 (50.0%) to divide String I into two equal halves.',
+  },
+  {
+    label: 'CHALLENGE 2',
+    target: 0.6667,
+    title: 'Target: 2 : 3 (Perfect Fifth)',
+    desc: 'Position the movable bridge at 0.667 (66.7%) to create a 2:3 harmonic fifth.',
+  },
+  {
+    label: 'CHALLENGE 3',
+    target: 0.75,
+    title: 'Target: 3 : 4 (Perfect Fourth)',
+    desc: 'Position the movable bridge at 0.750 (75.0%) to divide the string into a 3:4 fourth.',
+  },
+];
+
+let challengeIdx = 0;
+const challengeBox = document.getElementById('challenge-box');
+const challengeStatus = document.getElementById('challenge-status');
+const challengeTargetEl = document.getElementById('challenge-target');
+const challengeDescEl = document.getElementById('challenge-desc');
+const checkRatioBtn = document.getElementById('check-ratio-btn');
+const nextChallengeBtn = document.getElementById('next-challenge-btn');
+
+function loadChallenge(idx) {
+  const c = challenges[idx];
+  challengeBox.classList.remove('solved');
+  challengeStatus.textContent = 'Aligning...';
+  challengeBox.querySelector('.challenge-label').textContent = c.label;
+  challengeTargetEl.textContent = c.title;
+  challengeDescEl.textContent = c.desc;
+  nextChallengeBtn.disabled = true;
+}
+
+checkRatioBtn.addEventListener('click', () => {
+  const c = challenges[challengeIdx];
+  const m = monochords[activeIndex];
+  const diff = Math.abs(m.cfg.ratio - c.target);
+
+  if (diff <= 0.01) {
+    challengeBox.classList.add('solved');
+    challengeStatus.textContent = 'Exact Ratio Locked!';
+    m.amplitude = 0.32;
+    playPluck(m.cfg.baseFreq / m.cfg.ratio, m.cfg.baseFreq / (1 - m.cfg.ratio));
+    nextChallengeBtn.disabled = challengeIdx >= challenges.length - 1;
+  } else {
+    challengeStatus.textContent = `Off by ${(diff * 100).toFixed(1)}%`;
+  }
+});
+
+nextChallengeBtn.addEventListener('click', () => {
+  if (challengeIdx < challenges.length - 1) {
+    challengeIdx += 1;
+    loadChallenge(challengeIdx);
+  }
+});
+
+loadChallenge(0);
     }
     if (partType) {
       highlightComponent(partType, activeIndex);

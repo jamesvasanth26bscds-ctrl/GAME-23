@@ -20,17 +20,25 @@
   <!-- Phase 1 Introduction & Objective HUD -->
   <aside id="hud-panel" class="hud-panel">
     <div class="hud-header">
-      <span class="phase-badge">PHASE 4</span>
-      <h1>Movable Bridge Controls</h1>
-      <p class="subtitle">Keyboard, Mouse Drag &amp; Button Positioning</p>
+      <span class="phase-badge">PHASE 5</span>
+      <h1>First Exact String Ratio</h1>
+      <p class="subtitle">String Division Challenge</p>
     </div>
 
-    <div class="objective-box">
-      <h2>Bridge Controls</h2>
-      <p id="tutorial-note">
-        Move the bridge using <strong>&larr; / &rarr; Arrow Keys</strong>, <strong>dragging the 3D bridge</strong>
-        with your mouse, or using the <strong>step buttons &amp; slider</strong> below.
+    <div class="challenge-box" id="challenge-box">
+      <div class="challenge-top">
+        <span class="challenge-label">CHALLENGE 1</span>
+        <span class="challenge-status" id="challenge-status">Aligning...</span>
+      </div>
+      <h2 id="challenge-target">Target: 1 : 2 (Octave)</h2>
+      <p id="challenge-desc">
+        Position the movable bridge at <strong>0.500 (50.0%)</strong> to divide
+        <strong>String I</strong> into two equal halves.
       </p>
+      <div class="challenge-actions">
+        <button id="check-ratio-btn" class="primary-btn">Verify Ratio</button>
+        <button id="next-challenge-btn" class="secondary-btn" disabled>Next Challenge</button>
+      </div>
     </div>
 
     <div class="inspector-box" id="inspector-box">

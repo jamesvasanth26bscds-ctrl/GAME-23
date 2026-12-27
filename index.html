@@ -20,9 +20,9 @@
   <!-- Phase 1 Introduction & Objective HUD -->
   <aside id="hud-panel" class="hud-panel">
     <div class="hud-header">
-      <span class="phase-badge">PHASE 7</span>
-      <h1>Torque System Introduction</h1>
-      <p class="subtitle">Flywheel Backspin &amp; Bridge Resistance</p>
+      <span class="phase-badge">PHASE 8</span>
+      <h1>First Backspin Spike</h1>
+      <p class="subtitle">Stabilize Flywheel Before Positioning</p>
     </div>
 
     <div class="torque-box" id="torque-box">
@@ -34,9 +34,12 @@
         <div class="torque-bar-fill" id="torque-bar-fill"></div>
       </div>
       <p class="torque-desc" id="torque-desc">
-        Flywheel rotation generates <strong>backspin torque</strong>. When torque exceeds
-        <strong>75%</strong>, excessive load causes <strong>bridge drag &amp; slip</strong>.
+        Periodic <strong>backspin spikes</strong> disturb the flywheel-coil assembly.
+        Click <strong>Stabilize Flywheel</strong> (or press <strong>Space</strong>) before moving the bridge.
       </p>
+      <button id="stabilize-btn" class="primary-btn" style="width:100%; margin-top:8px;" disabled>
+        Instrument Stable
+      </button>
     </div>
 
     <div class="challenge-box" id="challenge-box">

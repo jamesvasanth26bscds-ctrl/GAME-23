@@ -620,6 +620,10 @@ nextChallengeBtn.addEventListener('click', () => {
 loadChallenge(0);
 
 function setBridgeRatio(r) {
+  if (spikeActive) {
+    challengeStatus.textContent = 'Stabilize flywheel first!';
+    return;
+  }
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
   m.cfg.ratio = clamped;
@@ -1211,6 +1215,10 @@ nextChallengeBtn.addEventListener('click', () => {
 loadChallenge(0);
 
 function setBridgeRatio(r) {
+  if (spikeActive) {
+    challengeStatus.textContent = 'Stabilize flywheel first!';
+    return;
+  }
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
   m.cfg.ratio = clamped;
@@ -1804,6 +1812,10 @@ nextChallengeBtn.addEventListener('click', () => {
 loadChallenge(0);
 
 function setBridgeRatio(r) {
+  if (spikeActive) {
+    challengeStatus.textContent = 'Stabilize flywheel first!';
+    return;
+  }
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
   m.cfg.ratio = clamped;
@@ -2423,6 +2435,10 @@ nextChallengeBtn.addEventListener('click', () => {
 loadChallenge(0);
 
 function setBridgeRatio(r) {
+  if (spikeActive) {
+    challengeStatus.textContent = 'Stabilize flywheel first!';
+    return;
+  }
   const clamped = Math.min(0.9, Math.max(0.1, r));
   const m = monochords[activeIndex];
   m.cfg.ratio = clamped;
@@ -2905,6 +2921,30 @@ loadChallenge(0);
   }
 });
 
+// --- Phase 8: Backspin Spike & Stabilization ---
+let spikeActive = false;
+let nextSpikeTime = 5.0;
+const stabilizeBtn = document.getElementById('stabilize-btn');
+
+function triggerStabilize() {
+  if (!spikeActive) return;
+  spikeActive = false;
+  nextSpikeTime = clock.getElapsedTime() + 9 + Math.random() * 6;
+  stabilizeBtn.disabled = true;
+  stabilizeBtn.textContent = 'Instrument Stable';
+}
+
+if (stabilizeBtn) {
+  stabilizeBtn.addEventListener('click', triggerStabilize);
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && spikeActive) {
+    e.preventDefault();
+    triggerStabilize();
+  }
+});
+
 // --- Animation Loop ---
 const clock = new THREE.Clock();
 
@@ -2979,28 +3019,36 @@ function animate() {
     m.lineGeo.attributes.position.needsUpdate = true;
   });
 
-  // Subtle live telemetry jitter & Phase 7 backspin torque meter
+  // Phase 8: Trigger periodic backspin torque spikes
+  if (!spikeActive && t >= nextSpikeTime) {
+    spikeActive = true;
+    if (stabilizeBtn) {
+      stabilizeBtn.disabled = false;
+      stabilizeBtn.textContent = 'Stabilize Flywheel (Space)';
+    }
+  }
+
+  // Subtle live telemetry jitter & Phase 7/8 backspin torque meter
   const torqueBox = document.getElementById('torque-box');
   const torqueValEl = document.getElementById('torque-val');
   const torqueBarFill = document.getElementById('torque-bar-fill');
-  const torquePct = Math.round(52 + Math.sin(t * 0.9) * 34);
+  const torquePct = spikeActive
+    ? Math.round(90 + Math.sin(t * 14) * 7)
+    : Math.round(45 + Math.sin(t * 0.9) * 20);
 
   if (torqueBarFill && torqueValEl && torqueBox) {
     torqueBarFill.style.width = `${torquePct}%`;
     const isHigh = torquePct > 75;
     torqueBox.classList.toggle('high-torque', isHigh);
-    torqueValEl.textContent = isHigh
-      ? `${torquePct}% (EXCESSIVE!)`
+    torqueValEl.textContent = spikeActive
+      ? `${torquePct}% (BACKSPIN SPIKE!)`
       : `${torquePct}% (Nominal)`;
 
-    // Excessive backspin torque causes slight bridge slip toward the flywheel
-    if (isHigh && !isDraggingBridge && !puzzleSolved) {
-      const m = monochords[activeIndex];
-      const nextR = Math.max(0.1, m.cfg.ratio - dt * 0.015);
-      m.cfg.ratio = nextR;
-      m.bridgeGroup.position.x = -STRING_LENGTH / 2 + nextR * STRING_LENGTH;
-      bridgeSlider.value = nextR;
-      ratioReadout.textContent = formatRatio(nextR);
+    if (spikeActive) {
+      monochords[activeIndex].flywheelGroup.position.y =
+        4.35 + Math.sin(t * 40) * 0.05;
+    } else {
+      monochords[activeIndex].flywheelGroup.position.y = 4.35;
     }
   }
 

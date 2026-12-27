@@ -319,6 +319,16 @@ stringConfigs.forEach((cfg, idx) => {
   railBed.receiveShadow = true;
   group.add(railBed);
 
+  // Position indicator tick marks along the rail bed
+  [0.25, 0.5, 0.6667, 0.75, 0.8].forEach((mark) => {
+    const tick = new THREE.Mesh(
+      new THREE.BoxGeometry(0.06, 0.04, 0.76),
+      mark === 0.5 ? safetyYellowMat : brushedSteelMat
+    );
+    tick.position.set(-STRING_LENGTH / 2 + mark * STRING_LENGTH, 3.68, cfg.z);
+    group.add(tick);
+  });
+
   // Left & Right anchor posts
   const anchorMeshes = [];
   [-STRING_LENGTH / 2, STRING_LENGTH / 2].forEach((xEnd) => {
@@ -511,6 +521,41 @@ document.querySelectorAll('.str-btn').forEach((btn) => {
     activeIndex = Number(btn.dataset.index);
     updateUI();
 
+function setBridgeRatio(r) {
+  const clamped = Math.min(0.9, Math.max(0.1, r));
+  const m = monochords[activeIndex];
+  m.cfg.ratio = clamped;
+  m.bridgeGroup.position.x = -STRING_LENGTH / 2 + clamped * STRING_LENGTH;
+  document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
+  updateUI();
+}
+
+bridgeSlider.addEventListener('input', (e) => {
+  setBridgeRatio(parseFloat(e.target.value));
+});
+
+document.getElementById('bridge-left-btn').addEventListener('click', () => {
+  setBridgeRatio(monochords[activeIndex].cfg.ratio - 0.025);
+});
+
+document.getElementById('bridge-right-btn').addEventListener('click', () => {
+  setBridgeRatio(monochords[activeIndex].cfg.ratio + 0.025);
+});
+
+document.getElementById('bridge-center-btn').addEventListener('click', () => {
+  setBridgeRatio(0.5);
+  monochords[activeIndex].amplitude = 0.24;
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const step = e.shiftKey ? 0.005 : 0.02;
+    const dir = e.key === 'ArrowLeft' ? -1 : 1;
+    setBridgeRatio(monochords[activeIndex].cfg.ratio + dir * step);
+  }
+});
+
 // --- Phase 2: Component Raycasting & Inspector ---
 const inspectorTitle = document.getElementById('inspector-title');
 const inspectorDesc = document.getElementById('inspector-desc');
@@ -596,10 +641,51 @@ function getInteractiveMeshes() {
   return list;
 }
 
+let isDraggingBridge = false;
+const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -STRING_Y);
+const dragIntersect = new THREE.Vector3();
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  if (hits.length > 0 && hits[0].object.userData.partType === 'bridge') {
+    const { stringIndex } = hits[0].object.userData;
+    if (typeof stringIndex === 'number' && stringIndex !== activeIndex) {
+      activeIndex = stringIndex;
+      document.querySelectorAll('.str-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+      });
+      updateUI();
+    }
+    isDraggingBridge = true;
+    controls.enabled = false;
+    renderer.domElement.style.cursor = 'ew-resize';
+  }
+});
+
+window.addEventListener('pointerup', () => {
+  if (isDraggingBridge) {
+    isDraggingBridge = false;
+    controls.enabled = true;
+    renderer.domElement.style.cursor = 'grab';
+  }
+});
+
 renderer.domElement.addEventListener('pointermove', (e) => {
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
+
+  if (isDraggingBridge) {
+    if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
+      const r = (dragIntersect.x + STRING_LENGTH / 2) / STRING_LENGTH;
+      setBridgeRatio(r);
+    }
+    return;
+  }
+
   const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
   renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
 });
@@ -634,6 +720,41 @@ bridgeSlider.addEventListener('input', (e) => {
   document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
   updateUI();
 
+function setBridgeRatio(r) {
+  const clamped = Math.min(0.9, Math.max(0.1, r));
+  const m = monochords[activeIndex];
+  m.cfg.ratio = clamped;
+  m.bridgeGroup.position.x = -STRING_LENGTH / 2 + clamped * STRING_LENGTH;
+  document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
+  updateUI();
+}
+
+bridgeSlider.addEventListener('input', (e) => {
+  setBridgeRatio(parseFloat(e.target.value));
+});
+
+document.getElementById('bridge-left-btn').addEventListener('click', () => {
+  setBridgeRatio(monochords[activeIndex].cfg.ratio - 0.025);
+});
+
+document.getElementById('bridge-right-btn').addEventListener('click', () => {
+  setBridgeRatio(monochords[activeIndex].cfg.ratio + 0.025);
+});
+
+document.getElementById('bridge-center-btn').addEventListener('click', () => {
+  setBridgeRatio(0.5);
+  monochords[activeIndex].amplitude = 0.24;
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const step = e.shiftKey ? 0.005 : 0.02;
+    const dir = e.key === 'ArrowLeft' ? -1 : 1;
+    setBridgeRatio(monochords[activeIndex].cfg.ratio + dir * step);
+  }
+});
+
 // --- Phase 2: Component Raycasting & Inspector ---
 const inspectorTitle = document.getElementById('inspector-title');
 const inspectorDesc = document.getElementById('inspector-desc');
@@ -719,10 +840,51 @@ function getInteractiveMeshes() {
   return list;
 }
 
+let isDraggingBridge = false;
+const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -STRING_Y);
+const dragIntersect = new THREE.Vector3();
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  if (hits.length > 0 && hits[0].object.userData.partType === 'bridge') {
+    const { stringIndex } = hits[0].object.userData;
+    if (typeof stringIndex === 'number' && stringIndex !== activeIndex) {
+      activeIndex = stringIndex;
+      document.querySelectorAll('.str-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+      });
+      updateUI();
+    }
+    isDraggingBridge = true;
+    controls.enabled = false;
+    renderer.domElement.style.cursor = 'ew-resize';
+  }
+});
+
+window.addEventListener('pointerup', () => {
+  if (isDraggingBridge) {
+    isDraggingBridge = false;
+    controls.enabled = true;
+    renderer.domElement.style.cursor = 'grab';
+  }
+});
+
 renderer.domElement.addEventListener('pointermove', (e) => {
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
+
+  if (isDraggingBridge) {
+    if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
+      const r = (dragIntersect.x + STRING_LENGTH / 2) / STRING_LENGTH;
+      setBridgeRatio(r);
+    }
+    return;
+  }
+
   const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
   renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
 });
@@ -759,6 +921,41 @@ document.querySelectorAll('.ratio-btn').forEach((btn) => {
     m.amplitude = 0.28;
     updateUI();
 
+function setBridgeRatio(r) {
+  const clamped = Math.min(0.9, Math.max(0.1, r));
+  const m = monochords[activeIndex];
+  m.cfg.ratio = clamped;
+  m.bridgeGroup.position.x = -STRING_LENGTH / 2 + clamped * STRING_LENGTH;
+  document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
+  updateUI();
+}
+
+bridgeSlider.addEventListener('input', (e) => {
+  setBridgeRatio(parseFloat(e.target.value));
+});
+
+document.getElementById('bridge-left-btn').addEventListener('click', () => {
+  setBridgeRatio(monochords[activeIndex].cfg.ratio - 0.025);
+});
+
+document.getElementById('bridge-right-btn').addEventListener('click', () => {
+  setBridgeRatio(monochords[activeIndex].cfg.ratio + 0.025);
+});
+
+document.getElementById('bridge-center-btn').addEventListener('click', () => {
+  setBridgeRatio(0.5);
+  monochords[activeIndex].amplitude = 0.24;
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const step = e.shiftKey ? 0.005 : 0.02;
+    const dir = e.key === 'ArrowLeft' ? -1 : 1;
+    setBridgeRatio(monochords[activeIndex].cfg.ratio + dir * step);
+  }
+});
+
 // --- Phase 2: Component Raycasting & Inspector ---
 const inspectorTitle = document.getElementById('inspector-title');
 const inspectorDesc = document.getElementById('inspector-desc');
@@ -844,10 +1041,51 @@ function getInteractiveMeshes() {
   return list;
 }
 
+let isDraggingBridge = false;
+const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -STRING_Y);
+const dragIntersect = new THREE.Vector3();
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  if (hits.length > 0 && hits[0].object.userData.partType === 'bridge') {
+    const { stringIndex } = hits[0].object.userData;
+    if (typeof stringIndex === 'number' && stringIndex !== activeIndex) {
+      activeIndex = stringIndex;
+      document.querySelectorAll('.str-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+      });
+      updateUI();
+    }
+    isDraggingBridge = true;
+    controls.enabled = false;
+    renderer.domElement.style.cursor = 'ew-resize';
+  }
+});
+
+window.addEventListener('pointerup', () => {
+  if (isDraggingBridge) {
+    isDraggingBridge = false;
+    controls.enabled = true;
+    renderer.domElement.style.cursor = 'grab';
+  }
+});
+
 renderer.domElement.addEventListener('pointermove', (e) => {
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
+
+  if (isDraggingBridge) {
+    if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
+      const r = (dragIntersect.x + STRING_LENGTH / 2) / STRING_LENGTH;
+      setBridgeRatio(r);
+    }
+    return;
+  }
+
   const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
   renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
 });
@@ -910,6 +1148,41 @@ document.querySelectorAll('.cam-btn').forEach((btn) => {
 
 updateUI();
 
+function setBridgeRatio(r) {
+  const clamped = Math.min(0.9, Math.max(0.1, r));
+  const m = monochords[activeIndex];
+  m.cfg.ratio = clamped;
+  m.bridgeGroup.position.x = -STRING_LENGTH / 2 + clamped * STRING_LENGTH;
+  document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
+  updateUI();
+}
+
+bridgeSlider.addEventListener('input', (e) => {
+  setBridgeRatio(parseFloat(e.target.value));
+});
+
+document.getElementById('bridge-left-btn').addEventListener('click', () => {
+  setBridgeRatio(monochords[activeIndex].cfg.ratio - 0.025);
+});
+
+document.getElementById('bridge-right-btn').addEventListener('click', () => {
+  setBridgeRatio(monochords[activeIndex].cfg.ratio + 0.025);
+});
+
+document.getElementById('bridge-center-btn').addEventListener('click', () => {
+  setBridgeRatio(0.5);
+  monochords[activeIndex].amplitude = 0.24;
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const step = e.shiftKey ? 0.005 : 0.02;
+    const dir = e.key === 'ArrowLeft' ? -1 : 1;
+    setBridgeRatio(monochords[activeIndex].cfg.ratio + dir * step);
+  }
+});
+
 // --- Phase 2: Component Raycasting & Inspector ---
 const inspectorTitle = document.getElementById('inspector-title');
 const inspectorDesc = document.getElementById('inspector-desc');
@@ -995,10 +1268,51 @@ function getInteractiveMeshes() {
   return list;
 }
 
+let isDraggingBridge = false;
+const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -STRING_Y);
+const dragIntersect = new THREE.Vector3();
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
+  if (hits.length > 0 && hits[0].object.userData.partType === 'bridge') {
+    const { stringIndex } = hits[0].object.userData;
+    if (typeof stringIndex === 'number' && stringIndex !== activeIndex) {
+      activeIndex = stringIndex;
+      document.querySelectorAll('.str-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.index) === activeIndex);
+      });
+      updateUI();
+    }
+    isDraggingBridge = true;
+    controls.enabled = false;
+    renderer.domElement.style.cursor = 'ew-resize';
+  }
+});
+
+window.addEventListener('pointerup', () => {
+  if (isDraggingBridge) {
+    isDraggingBridge = false;
+    controls.enabled = true;
+    renderer.domElement.style.cursor = 'grab';
+  }
+});
+
 renderer.domElement.addEventListener('pointermove', (e) => {
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
+
+  if (isDraggingBridge) {
+    if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
+      const r = (dragIntersect.x + STRING_LENGTH / 2) / STRING_LENGTH;
+      setBridgeRatio(r);
+    }
+    return;
+  }
+
   const hits = raycaster.intersectObjects(getInteractiveMeshes(), false);
   renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
 });

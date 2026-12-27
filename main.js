@@ -3504,9 +3504,9 @@ function animate() {
     coilOutputEl.textContent = `${mv.toFixed(1)} mV`;
   }
 
-  // Phase 10 / 17: Faster drifting fog & fading target indicators
+  // Phase 28: Ultimate dense drifting fog & full indicator fadeout
   const fogCycle = (Math.sin(t * 0.45 - Math.PI / 2) + 1) * 0.5; // 0 to 1
-  scene.fog.density = 0.016 + fogCycle * 0.052;
+  scene.fog.density = 0.02 + fogCycle * 0.062;
   const indicatorVis = Math.max(0.0, 1.0 - fogCycle * 1.15);
   targetIndicators.forEach((ind, idx) => {
     ind.material.opacity = indicatorVis;
